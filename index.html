@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Legislated Majority — How Law Made America Majority White</title>
+<meta name="description" content="Two centuries of US immigration and naturalization law, charted: who was kept out, who was let in, and how those laws shaped the country's demographics from 1790 to 2065.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header class="site-head">
+  <a class="brand" href="#top">The Legislated Majority</a>
+  <nav>
+    <a href="#majority">The Majority</a>
+    <a href="#gate">The Gate</a>
+    <a href="#peoples">The Peoples</a>
+    <a href="#reversal">The Reversal</a>
+    <a href="#future">The Future</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <p class="kicker">1790 → today → 2065</p>
+  <h1>The majority was<br>written into law.</h1>
+  <p class="lede">America did not become majority white by accident of geography. For most of its history, federal law decided — explicitly, by race and nationality — who could come, who could stay, and who could become a citizen. This site charts what those laws did to the country's population, from the first census to the projections for 2065.</p>
+  <a class="scroll-cue" href="#majority">Start with the picture ↓</a>
+</section>
+
+<main>
+<!-- 1 THE MAJORITY -->
+<section class="chapter light" id="majority">
+  <div class="wrap reveal">
+    <p class="chapter-no">Chapter 1</p>
+    <h2>The Majority</h2>
+    <p class="takeaway">For 170 years the white share of the population barely moved — because the law held it there. It has fallen every decade since the quotas were repealed in 1965.</p>
+    <div class="controls">
+      <button id="hero-play" class="btn">▶ Play 1790 → 2020</button>
+      <button id="hero-toggle" class="btn ghost">Show raw population</button>
+      <span id="hero-year" class="year-readout">2020</span>
+    </div>
+    <canvas id="hero-chart" height="380" aria-label="Stacked area chart of US population share by race and ethnicity, 1790 to 2020"></canvas>
+    <div class="legend" id="hero-legend"></div>
+    <p class="note">Native Americans were largely excluded from early censuses; their true 1790 share was far higher than the counted figure shown. The Hispanic category begins with the 1970 census; earlier values are estimates.</p>
+    <p class="sources">Sources: US Census Bureau historical series (1790–2020); Pew Research Center. Anchor years are census figures; years between are interpolated.</p>
+    <div class="prose">
+      <p>In 1790, the first census counted a country that was about 81% white and 19% Black — the Black share almost entirely enslaved people, counted at three-fifths for representation but fully for this chart. Over the next century, waves of European immigration pushed the white share up even as slavery ended, peaking near 90% in 1940.</p>
+      <p>That stability was not natural. It was maintained by a legal architecture: citizenship reserved for "free white persons" (1790), Chinese exclusion (1882), the Asiatic Barred Zone (1917), and national-origins quotas (1924) that all but ended immigration from Asia, Africa, and Southern and Eastern Europe. When Congress repealed the quotas in 1965, the composition began changing within a generation — and has not stopped since.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 THE GATE -->
+<section class="chapter dark" id="gate">
+  <div class="wrap reveal">
+    <p class="chapter-no">Chapter 2</p>
+    <h2>The Gate</h2>
+    <p class="takeaway">Every era had a gate, and someone the gate was built to stop. Filter the laws by what they did.</p>
+    <div class="controls" id="law-filters">
+      <button class="btn chip active" data-filter="all">All laws</button>
+      <button class="btn chip" data-filter="closed">Closed doors</button>
+      <button class="btn chip" data-filter="open">Opened doors</button>
+      <button class="btn chip" data-filter="citizenship">Citizenship</button>
+    </div>
+    <div id="law-cards" class="law-grid"></div>
+    <p class="sources">Sources: DHS Yearbook of Immigration Statistics; Migration Policy Institute legislative histories; National Archives.</p>
+
+    <h3>Who could become a citizen?</h3>
+    <p class="takeaway">For most of American history, the right to naturalize depended on your race. Green means eligible; red means barred.</p>
+    <div class="matrix-scroll"><table id="matrix" aria-label="Citizenship eligibility by group and decade"></table></div>
+    <div class="legend">
+      <span><i class="sw open"></i> Could naturalize / citizen</span>
+      <span><i class="sw closed"></i> Barred by race</span>
+      <span><i class="sw partial"></i> US national, not citizen</span>
+    </div>
+    <p class="note" id="matrix-note">Tap a row for the story behind it.</p>
+    <p class="sources">Sources: Naturalization Acts of 1790–1952; Ozawa v. United States (1922); United States v. Thind (1923); Magnuson Act (1943); McCarran–Walter Act (1952).</p>
+  </div>
+</section>
+
+<!-- 3 THE PEOPLES -->
+<section class="chapter light" id="peoples">
+  <div class="wrap reveal">
+    <p class="chapter-no">Chapter 3</p>
+    <h2>The Peoples</h2>
+    <p class="takeaway">Watch who was arriving, year by year — and notice the years entire peoples vanish. Those are the laws, visible.</p>
+    <div class="controls">
+      <button id="race-play" class="btn">▶ Play 1820 → 2023</button>
+      <span id="race-year" class="year-readout">1820</span>
+    </div>
+    <div id="race-chart" aria-label="Animated bar chart of annual immigrant arrivals by origin"></div>
+    <p class="note">Annual arrivals (thousands), leading origin countries. Anchor years from DHS historical tables; intervening years interpolated, so treat single-year values as illustrative.</p>
+    <p class="sources">Sources: DHS Yearbook of Immigration Statistics, historical tables (1820–2023).</p>
+
+    <h3>The rigging, quantified</h3>
+    <p class="takeaway">The 1924 quotas were keyed to the 1890 census — before Southern and Eastern Europeans arrived in numbers. Britain kept its flow; Italy's was cut by 98%.</p>
+    <div id="quota-chart"></div>
+    <p class="sources">Sources: Immigration Act of 1924 quota allocations (1929 revision); DHS arrivals by country, FY1914.</p>
+
+    <h3>Before and after the gate closed</h3>
+    <p class="takeaway">Exclusion laws did not slow immigration from targeted groups. They ended it, almost overnight.</p>
+    <div id="slope-chart" class="slope-grid"></div>
+    <p class="sources">Sources: DHS historical arrivals tables; US Commissioner-General of Immigration annual reports.</p>
+  </div>
+</section>
+
+<!-- 4 THE REVERSAL -->
+<section class="chapter dark" id="reversal">
+  <div class="wrap reveal">
+    <p class="chapter-no">Chapter 4</p>
+    <h2>The Reversal</h2>
+    <p class="takeaway">In 1960, 84% of immigrants came from Europe and Canada. By 2023 it was 13%. One law — Hart–Celler, 1965 — flipped the map.</p>
+    <div class="controls">
+      <button class="btn chip active" data-origins="y1960">1960</button>
+      <button class="btn chip" data-origins="y2023">2023</button>
+    </div>
+    <div id="origins-chart"></div>
+    <p class="sources">Sources: Pew Research Center analysis of Census/ACS data; Migration Policy Institute.</p>
+
+    <h3>The foreign-born share</h3>
+    <p class="takeaway">America has been this immigrant before — in 1890. The quota era drove the foreign-born share to a record low; it has since climbed back.</p>
+    <canvas id="fb-chart" height="300" aria-label="Line chart of foreign-born share of US population, 1850 to 2023"></canvas>
+    <p class="sources">Sources: US Census Bureau; Pew Research Center (2023 estimate, 14.3%).</p>
+    <div class="prose">
+      <p>The 1965 law's authors largely expected continuity — family reunification, they assumed, would favor Europeans with relatives already here. Instead, the relatives who came, and then sponsored their own, were increasingly Asian and Latin American. Nobody voted for the demographic transformation that followed; it was the compound interest of a neutral-sounding rule applied to a world the quota system had kept waiting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 THE FUTURE -->
+<section class="chapter light" id="future">
+  <div class="wrap reveal">
+    <p class="chapter-no">Chapter 5</p>
+    <h2>The Future</h2>
+    <p class="takeaway">On current trends, non-Hispanic whites become a plurality — the largest group, but under half — around 2044–45. Projections assume policy holds still. It rarely does.</p>
+    <canvas id="proj-chart" height="360" aria-label="Projected population share by race and ethnicity, 2020 to 2065"></canvas>
+    <div class="legend" id="proj-legend"></div>
+    <p class="note">Shaded band shows projection uncertainty. Immigration policy is the single largest lever on these lines — which is the point of this site.</p>
+    <p class="sources">Sources: Pew Research Center population projections; US Census Bureau national projections (mid-range scenario).</p>
+
+    <h3>Enforcement, in numbers</h3>
+    <p class="takeaway">Deportations peaked in 2013, fell, and are rising again under the 2025 enforcement expansion. Definitions of "removal" have changed over time; compare with care.</p>
+    <canvas id="removals-chart" height="300" aria-label="Area chart of formal removals per year, 1990 to 2024"></canvas>
+    <p class="sources">Sources: DHS Office of Homeland Security Statistics, formal removals (thousands/year).</p>
+    <h3>People in ICE detention</h3>
+    <p class="takeaway">The average daily detained population hit about 55,000 in 2019, collapsed during COVID, and was reported above 60,000 in 2025 — a record.</p>
+    <canvas id="detention-chart" height="260" aria-label="Bar chart of average daily ICE detention population"></canvas>
+    <p class="note">2025 figure is reported/partial-year, from TRAC and ICE data releases; treat as provisional.</p>
+    <p class="sources">Sources: ICE detention statistics; Transactional Records Access Clearinghouse (TRAC), Syracuse University.</p>
+    <div class="prose">
+      <p>Whether enforcement at this scale bends the long-run demographic curves is an open question. Removals of a few hundred thousand people a year are large in human terms and small against a population of 340 million; the bigger effects run through deterrence — who decides not to come, who decides to leave, whose US-citizen children grow up here anyway. The honest answer is that the data to judge 2025's effect does not exist yet. When it does, it belongs on this page.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>The Legislated Majority</strong> — an independent data project. No tracking, no ads.</p>
+  <p><a href="about.html">About, methods &amp; sources</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
