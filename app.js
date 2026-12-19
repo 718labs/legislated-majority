@@ -48,51 +48,49 @@ $('#hero-legend').innerHTML = DATA.groups.map(g =>
   `<span><i class="sw" style="background:#8e2f2f"></i>Door closed</span><span><i class="sw" style="background:#2e7d4f"></i>Door opened</span>`;
 
 function drawHero(uptoYear) {
-  const [ctx, W, H] = setupCanvas(heroCv);
-  const pad = { l: 44, r: 12, t: 26, b: 30 }, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-  const x = y => pad.l + (y - 1790) / (2020 - 1790) * iw;
+  const W = 960, H = 420, pad = { l: 48, r: 14, t: 30, b: 34 };
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const x = y => pad.l + (y - 1790) / 230 * iw;
   const maxRaw = 331.4;
   const yv = v => heroMode === 'share' ? pad.t + ih - v / 100 * ih : pad.t + ih - v / maxRaw * ih;
-  ctx.font = '11px sans-serif'; ctx.fillStyle = '#6b7280'; ctx.strokeStyle = 'rgba(120,120,120,.25)';
-  const ticks = heroMode === 'share' ? [0, 25, 50, 75, 100] : [0, 100, 200, 300];
-  ticks.forEach(t => {
-    ctx.beginPath(); ctx.moveTo(pad.l, yv(t)); ctx.lineTo(W - pad.r, yv(t)); ctx.stroke();
-    ctx.fillText(heroMode === 'share' ? t + '%' : t + 'M', 6, yv(t) + 4);
-  });
-  for (let yr = 1800; yr <= 2020; yr += 40) ctx.fillText(yr, x(yr) - 12, H - 8);
-  // stacked layers, bottom = white
   const years = [];
   for (let y = 1790; y <= uptoYear; y += 2) years.push(y);
   if (years[years.length - 1] !== uptoYear) years.push(uptoYear);
   const series = years.map(y => {
     const v = interp(DATA.popShare, y, 6);
     const shares = v.slice(0, 5), total = v[5];
-    return heroMode === 'share' ? shares : shares.map(s => s / 100 * total);
+    return heroMode === 'share' ? shares : shares.map(s2 => s2 / 100 * total);
   });
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">`;
+  const ticks = heroMode === 'share' ? [0, 25, 50, 75, 100] : [0, 100, 200, 300];
+  ticks.forEach(t => {
+    svg += `<line x1="${pad.l}" y1="${yv(t)}" x2="${W - pad.r}" y2="${yv(t)}" stroke="rgba(120,120,120,.3)"/>` +
+      `<text x="6" y="${yv(t) + 4}" font-size="13" fill="#6b7280">${heroMode === 'share' ? t + '%' : t + 'M'}</text>`;
+  });
+  for (let yr = 1800; yr <= 2020; yr += 40)
+    svg += `<text x="${x(yr) - 14}" y="${H - 10}" font-size="13" fill="#6b7280">${yr}</text>`;
   for (let g = 0; g < 5; g++) {
-    ctx.beginPath();
+    let d = '';
     years.forEach((y, i) => {
       let cum = 0; for (let k = 0; k <= g; k++) cum += series[i][k];
-      i === 0 ? ctx.moveTo(x(y), yv(cum)) : ctx.lineTo(x(y), yv(cum));
+      d += (i === 0 ? 'M' : 'L') + x(y).toFixed(1) + ' ' + yv(cum).toFixed(1);
     });
     for (let i = years.length - 1; i >= 0; i--) {
       let cum = 0; for (let k = 0; k < g; k++) cum += series[i][k];
-      ctx.lineTo(x(years[i]), yv(cum));
+      d += 'L' + x(years[i]).toFixed(1) + ' ' + yv(cum).toFixed(1);
     }
-    ctx.closePath(); ctx.fillStyle = DATA.groups[g].color; ctx.globalAlpha = .92; ctx.fill(); ctx.globalAlpha = 1;
+    svg += `<path d="${d}Z" fill="${DATA.groups[g].color}" fill-opacity="0.92"/>`;
   }
-  // law markers
   DATA.heroLaws.filter(l => l.year <= uptoYear).forEach(l => {
-    ctx.strokeStyle = l.type === 'closed' ? '#8e2f2f' : '#2e7d4f'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(x(l.year), pad.t); ctx.lineTo(x(l.year), pad.t + ih); ctx.stroke();
-    ctx.fillStyle = ctx.strokeStyle; ctx.save();
-    ctx.translate(x(l.year) + 4, pad.t + ih - 6); ctx.rotate(-Math.PI / 2);
-    ctx.font = 'bold 11px sans-serif'; ctx.fillText(l.label, 0, 0); ctx.restore();
+    const c = l.type === 'closed' ? '#8e2f2f' : '#2e7d4f';
+    svg += `<line x1="${x(l.year)}" y1="${pad.t}" x2="${x(l.year)}" y2="${pad.t + ih}" stroke="${c}" stroke-width="2"/>` +
+      `<text transform="translate(${x(l.year) + 5} ${pad.t + ih - 8}) rotate(-90)" font-size="13" font-weight="bold" fill="${c}">${l.label}</text>`;
   });
+  svg += '</svg>';
+  heroCv.innerHTML = svg;
   $('#hero-year').textContent = Math.round(uptoYear);
 }
 drawHero(2020);
-addEventListener('resize', () => drawHero(heroYear));
 $('#hero-play').addEventListener('click', () => {
   if (heroAnim) { cancelAnimationFrame(heroAnim); heroAnim = null; $('#hero-play').textContent = '▶ Play 1790 → 2020'; return; }
   $('#hero-play').textContent = '⏸ Pause';
@@ -107,7 +105,7 @@ $('#hero-play').addEventListener('click', () => {
 $('#hero-toggle').addEventListener('click', e => {
   heroMode = heroMode === 'share' ? 'raw' : 'share';
   e.target.textContent = heroMode === 'share' ? 'Show raw population' : 'Show share (%)';
-  drawHero(2020);
+  drawHero(heroYear);
 });
 
 /* ---------- 2. law cards + matrix ---------- */
@@ -180,7 +178,7 @@ $('#race-play').addEventListener('click', () => {
   $('#race-play').textContent = '⏸ Pause';
   let y = 1820, last = performance.now();
   const step = now => {
-    y += (now - last) / 1000 * 6; last = now;
+    y += (now - last) / 1000 * 4; last = now;
     if (y >= 2023) { drawRace(2023); raceAnim = null; $('#race-play').textContent = '▶ Play 1820 → 2023'; return; }
     drawRace(y); raceAnim = requestAnimationFrame(step);
   };
