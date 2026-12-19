@@ -71,10 +71,13 @@ const DATA = {
     ['Britain',65721,60000],['Germany',25957,35000],['Italy',5802,283000],
     ['Russia / E. Europe',2784,255000],['Greece',307,35000],['Japan',0,9000]
   ],
+  // Slopes verified 2026-12-19: Chinese 39,579 (1882) -> 279 (1884), Chen, J. Human Capital 2015;
+  // Japanese immigrant aliens admitted 30,824 (FY1907) -> 3,275 (FY1909), Statistical Abstract (Commissioner General of Immigration);
+  // Italian 283,738 (1914) -> 6,203 (1925), DHS Yearbook historical table via Cleveland State Italian Americans Table A.
   slopes: [
-    {title:'1882 — Chinese Exclusion',group:'Chinese arrivals',before:39279,after:279,beforeLabel:'1882',afterLabel:'1885'},
-    {title:"1907 — Gentlemen's Agreement",group:'Japanese arrivals',before:30226,after:8253,beforeLabel:'1907',afterLabel:'1909'},
-    {title:'1924 — National-origins quotas',group:'Italian arrivals',before:283738,after:6308,beforeLabel:'1914',afterLabel:'1925'}
+    {title:'1882 — Chinese Exclusion',group:'Chinese arrivals',before:39579,after:279,beforeLabel:'1882',afterLabel:'1884'},
+    {title:"1907 — Gentlemen's Agreement",group:'Japanese immigrant aliens admitted',before:30824,after:3275,beforeLabel:'1907',afterLabel:'1909'},
+    {title:'1924 — National-origins quotas',group:'Italian arrivals',before:283738,after:6203,beforeLabel:'1914',afterLabel:'1925'}
   ],
   origins: { // share of immigrants by region of birth
     y1960:[['Europe & Canada',84,'#c9a227'],['Latin America',6,'#1f8a7a'],['Asia',5,'#b03a3a'],['Other',5,'#9a9a9a']],

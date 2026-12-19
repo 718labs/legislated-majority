@@ -19,9 +19,13 @@ function interp(anchors, year, cols) {
 }
 function setupCanvas(cv) {
   const dpr = window.devicePixelRatio || 1;
-  const w = cv.clientWidth, h = +cv.getAttribute('height');
-  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  const w = cv.clientWidth || cv.parentElement.clientWidth, h = +cv.getAttribute('height');
+  if (cv._w !== w || cv._h !== h) {
+    cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+    cv._w = w; cv._h = h;
+  }
   const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
   return [ctx, w, h];
 }
 const fmtK = v => v >= 100 ? Math.round(v) + 'k' : (Math.round(v * 10) / 10) + 'k';
@@ -88,13 +92,17 @@ function drawHero(uptoYear) {
   $('#hero-year').textContent = Math.round(uptoYear);
 }
 drawHero(2020);
+addEventListener('resize', () => drawHero(heroYear));
 $('#hero-play').addEventListener('click', () => {
   if (heroAnim) { cancelAnimationFrame(heroAnim); heroAnim = null; $('#hero-play').textContent = '▶ Play 1790 → 2020'; return; }
   $('#hero-play').textContent = '⏸ Pause';
-  let y = 1790; const step = () => {
-    y += 1.4; if (y >= 2020) { y = 2020; drawHero(y); heroAnim = null; $('#hero-play').textContent = '▶ Play 1790 → 2020'; return; }
+  let y = heroYear >= 2020 ? 1790 : heroYear, last = performance.now();
+  const step = now => {
+    y += (now - last) / 1000 * 15; last = now; heroYear = y;
+    if (y >= 2020) { y = 2020; heroYear = 2020; drawHero(y); heroAnim = null; $('#hero-play').textContent = '▶ Play 1790 → 2020'; return; }
     drawHero(y); heroAnim = requestAnimationFrame(step);
-  }; step();
+  };
+  drawHero(y); heroAnim = requestAnimationFrame(step);
 });
 $('#hero-toggle').addEventListener('click', e => {
   heroMode = heroMode === 'share' ? 'raw' : 'share';
@@ -142,15 +150,27 @@ function arrivalsAt(year) {
     const pts = a.map(([y, o]) => [y, o[k] || 0]);
     vals[k] = interp(pts, year, 1)[0];
   });
-  return Object.entries(vals).filter(([, v]) => v > 0.5).sort((x, y) => y[1] - x[1]).slice(0, 8);
+  return Object.entries(vals).filter(([, v]) => v > 0.5).sort((x, y) => y[1] - x[1]).slice(0, 10);
 }
+let raceOrder = '';
 function drawRace(year) {
   const rows = arrivalsAt(year);
   const max = Math.max(...rows.map(r => r[1]), 1);
-  raceEl.innerHTML = rows.map(([name, v]) => `
-    <div class="race-row"><span>${name}</span>
+  const order = rows.map(r => r[0]).join('|');
+  if (order !== raceOrder) {
+    raceOrder = order;
+    raceEl.innerHTML = rows.map(([name, v]) => `
+    <div class="race-row" data-name="${name}"><span>${name}</span>
       <div class="bar" style="width:${(v / max * 100).toFixed(1)}%;background:${DATA.countryColors[name] || '#9a9a9a'}"></div>
       <span class="val">${fmtK(v)}</span></div>`).join('');
+  } else {
+    rows.forEach(([name, v]) => {
+      const row = raceEl.querySelector(`[data-name="${name}"]`);
+      if (!row) return;
+      row.querySelector('.bar').style.width = (v / max * 100).toFixed(1) + '%';
+      row.querySelector('.val').textContent = fmtK(v);
+    });
+  }
   $('#race-year').textContent = Math.round(year);
 }
 drawRace(1820);
@@ -160,7 +180,7 @@ $('#race-play').addEventListener('click', () => {
   $('#race-play').textContent = '⏸ Pause';
   let y = 1820, last = performance.now();
   const step = now => {
-    y += (now - last) / 1000 * 14; last = now;
+    y += (now - last) / 1000 * 6; last = now;
     if (y >= 2023) { drawRace(2023); raceAnim = null; $('#race-play').textContent = '▶ Play 1820 → 2023'; return; }
     drawRace(y); raceAnim = requestAnimationFrame(step);
   };
